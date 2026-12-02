@@ -34,6 +34,19 @@ class UsageEventsReportService
         's3.ingress_gb'            => ['name' => 'S3 ingress',       'unit' => 'GB in the hour',           'divisor' => 1,    'segments' => false],
         'monitoring.check_second'  => ['name' => 'Monitoring checks', 'unit' => 'billable checks (average)', 'divisor' => 3600, 'segments' => false],
         'crm.pusher_usage'         => ['name' => 'CRM pusher usage', 'unit' => 'weighted pushes',          'divisor' => 1,    'segments' => false],
+        // Hourly point-in-time counts (gauges) of the CRM / Flow module: quantity = rows owned at the end of the hour.
+        'crm.contacts'             => ['name' => 'CRM contacts',            'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.accounts'             => ['name' => 'CRM accounts',            'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.opportunities'        => ['name' => 'CRM opportunities',       'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.quotes'               => ['name' => 'CRM quotes',              'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.projects'             => ['name' => 'CRM projects',            'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.tasks'                => ['name' => 'CRM tasks',               'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.pipelines'            => ['name' => 'Flow pipelines',          'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.pipelines_active'     => ['name' => 'Flow pipelines (active)', 'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.flow_items'           => ['name' => 'Flow items',              'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.automations'          => ['name' => 'Flow automations',        'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.pushers'              => ['name' => 'Pushers',                 'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        'crm.pushers_active'       => ['name' => 'Pushers (active)',        'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
         'autoquill.subscription'   => ['name' => 'AutoQuill',        'unit' => 'events',                   'divisor' => 1,    'segments' => false],
     ];
 
