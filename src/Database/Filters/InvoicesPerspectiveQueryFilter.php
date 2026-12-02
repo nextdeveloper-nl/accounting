@@ -294,13 +294,17 @@ class InvoicesPerspectiveQueryFilter extends AbstractQueryFilter
     
     public function accountingAccountId($value)
     {
-            $accountingAccount = \NextDeveloper\Accounting\Database\Models\Accounts::where('uuid', $value)->first();
+            // v1.4.39: resolve the uuid without global scopes. For roles that only see their own accounting account
+            // (accounting-manager, sales managers) the scoped lookup hid every other customer's account and returned
+            // nothing. This lookup only turns a uuid into an id; the invoices themselves stay protected by the
+            // AuthorizationScope and ManagedAccountsScope of the perspective model.
+            $accountingAccount = \NextDeveloper\Accounting\Database\Models\Accounts::withoutGlobalScopes()->where('uuid', $value)->first();
 
         if($accountingAccount) {
             return $this->builder->where('accounting_account_id', '=', $accountingAccount->id);
         }
 
-        // Unknown / not visible account must return nothing, not every invoice.
+        // Unknown account must return nothing, not every invoice.
         return $this->builder->whereRaw('1 = 0');
         }
 
@@ -315,7 +319,19 @@ class InvoicesPerspectiveQueryFilter extends AbstractQueryFilter
     public function crmAccountId($value)
     {
         $crmAccount = \NextDeveloper\CRM\Database\Models\Accounts::withoutGlobalScopes()->where('uuid', $value)->first();
+
+        // v1.4.39: an unknown CRM account (or a numeric id) used to crash with a 500 on the null dereference.
+        // Return nothing instead, never every invoice (fail closed).
+        if (! $crmAccount) {
+            return $this->builder->whereRaw('1 = 0');
+        }
+
         $accountingAccount = Accounts::withoutGlobalScopes()->where('iam_account_id', $crmAccount->iam_account_id)->first();
+
+        // v1.4.39: a CRM account without an accounting account has no invoices; same fail-closed result, no 500.
+        if (! $accountingAccount) {
+            return $this->builder->whereRaw('1 = 0');
+        }
 
         return $this->builder->where('accounting_account_id', '=', $accountingAccount->id);
     }
