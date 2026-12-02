@@ -20,15 +20,28 @@ use NextDeveloper\IAM\Helpers\UserHelper;
  */
 class ManagedAccountsScope implements Scope
 {
-    //  Every sales manager (plusclouds-sales-manager gets this role as companion), not only the PlusClouds staff role.
-    private const MANAGED_ONLY_ROLE = 'sales-manager';
+    //  Every sales manager. plusclouds-sales-manager is listed too, so a missing companion sales-manager row can never
+    //  let that role bypass the restriction (fail closed).
+    private const MANAGED_ONLY_ROLES = ['sales-manager', 'plusclouds-sales-manager'];
 
     private const PLATFORM_ROLES = ['system-admin', 'iam-admin', 'sales-admin', 'sales-manager-admin'];
 
     public function apply(Builder $builder, Model $model): void
     {
         // Not logged in / console: other scopes deal with it.
-        if (! UserHelper::me() || ! UserHelper::hasRole(self::MANAGED_ONLY_ROLE)) {
+        if (! UserHelper::me()) {
+            return;
+        }
+
+        $isManagedOnly = false;
+        foreach (self::MANAGED_ONLY_ROLES as $role) {
+            if (UserHelper::hasRole($role)) {
+                $isManagedOnly = true;
+                break;
+            }
+        }
+
+        if (! $isManagedOnly) {
             return;
         }
 
