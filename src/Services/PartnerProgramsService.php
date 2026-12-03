@@ -285,6 +285,12 @@ class PartnerProgramsService extends AbstractPartnerProgramsService
         $account = UserHelper::currentAccount();
         $me = UserHelper::me();
 
+        //  A user with no active account (e.g. userId 34199) made this throw "Attempt to read property id on null"
+        //  (500). Refuse cleanly instead.
+        if (!$account) {
+            throw new NotAllowedException('No active account found for this user.');
+        }
+
         $program = PartnerPrograms::withoutGlobalScope(AuthorizationScope::class)
             ->where('tenant_account_id', $account->id)
             ->first();
