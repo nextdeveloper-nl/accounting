@@ -47,6 +47,15 @@ class UsageEventsReportService
         'crm.automations'          => ['name' => 'Flow automations',        'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
         'crm.pushers'              => ['name' => 'Pushers',                 'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
         'crm.pushers_active'       => ['name' => 'Pushers (active)',        'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        // Intelligence module (stocks, credit balance, hourly leads charged) and AI module (tokens, chat storage).
+        'intelligence.workspaces'          => ['name' => 'Intelligence workspaces',     'unit' => 'count at end of hour',          'divisor' => 1, 'segments' => false],
+        'intelligence.leads'               => ['name' => 'Intelligence leads',          'unit' => 'count at end of hour',          'divisor' => 1, 'segments' => false],
+        'intelligence.lead_oceans'         => ['name' => 'Intelligence lead oceans',    'unit' => 'count at end of hour',          'divisor' => 1, 'segments' => false],
+        'intelligence.lead_credit_balance' => ['name' => 'Intelligence lead credit',    'unit' => 'leads (balance at hour end)',   'divisor' => 1, 'segments' => false],
+        'intelligence.leads_charged'       => ['name' => 'Intelligence leads charged',  'unit' => 'leads in the hour',             'divisor' => 1, 'segments' => false],
+        'ai.input_tokens'                  => ['name' => 'AI input tokens',             'unit' => 'tokens in the hour',            'divisor' => 1, 'segments' => false],
+        'ai.output_tokens'                 => ['name' => 'AI output tokens',            'unit' => 'tokens in the hour',            'divisor' => 1, 'segments' => false],
+        'ai.chat_storage_gb_second'        => ['name' => 'AI chat storage',             'unit' => 'GB (hourly average)',           'divisor' => 3600, 'segments' => true],
         'autoquill.subscription'   => ['name' => 'AutoQuill',        'unit' => 'events',                   'divisor' => 1,    'segments' => false],
     ];
 

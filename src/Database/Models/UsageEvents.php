@@ -17,6 +17,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * through UsageEventsService. When a customer-facing read API is added, it must go through
  * a perspective model that carries AuthorizationScope instead of reading this model directly.
  *
+ * Status 'unrated' is the default of a new row. Status 'informational' marks usage that is priced and charged
+ * elsewhere (for example AI tokens, charged per call from ai_llm_usage_logs): a rater must skip these rows so
+ * nothing is charged twice. Nothing consumes either status yet (shadow mode).
+ *
  * @package NextDeveloper\Accounting\Database\Models
  * @property integer $id
  * @property string $uuid
