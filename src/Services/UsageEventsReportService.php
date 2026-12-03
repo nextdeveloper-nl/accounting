@@ -56,6 +56,11 @@ class UsageEventsReportService
         'ai.input_tokens'                  => ['name' => 'AI input tokens',             'unit' => 'tokens in the hour',            'divisor' => 1, 'segments' => false],
         'ai.output_tokens'                 => ['name' => 'AI output tokens',            'unit' => 'tokens in the hour',            'divisor' => 1, 'segments' => false],
         'ai.chat_storage_gb_second'        => ['name' => 'AI chat storage',             'unit' => 'GB (hourly average)',           'divisor' => 3600, 'segments' => true],
+        // S3 stocks (hourly counts at the end of the hour): objects, buckets, access keys, backup agents.
+        's3.objects'                       => ['name' => 'S3 objects',                  'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        's3.buckets'                       => ['name' => 'S3 buckets',                  'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        's3.access_keys'                   => ['name' => 'S3 access keys',              'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
+        's3.backup_agents'                 => ['name' => 'S3 backup agents',            'unit' => 'count at end of hour', 'divisor' => 1, 'segments' => false],
         'autoquill.subscription'   => ['name' => 'AutoQuill',        'unit' => 'events',                   'divisor' => 1,    'segments' => false],
     ];
 
