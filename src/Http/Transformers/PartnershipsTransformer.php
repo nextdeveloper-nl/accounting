@@ -281,7 +281,8 @@ class PartnershipsTransformer extends AbstractPartnershipsTransformer
                 'line1'              => $address->line1,
                 'line2'              => $address->line2,
                 'city'               => $address->city,
-                'state'              => $address->state,
+                // HasStates trait defines getStateAttribute() which throws; read the raw state column instead.
+                'state'              => $address->getRawOriginal('state'),
                 'postcode'           => $address->postcode,
                 'country'            => $countryNames->get($address->common_country_id),
                 'email_address'      => $address->email_address,
