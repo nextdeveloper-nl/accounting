@@ -10,6 +10,9 @@ Route::get('partner-programs/me', 'PartnerPrograms\\PartnerProgramsController@me
 Route::get('partner-programs/discover', 'PartnerPrograms\\PartnerProgramsController@discover');
 Route::get('partnerships/invite-candidates', 'Partnerships\\PartnershipsController@inviteCandidates');
 Route::get('account-partners/customer-candidates', 'AccountPartners\\AccountPartnersController@customerCandidates');
+//  Customers of one partnership for the partner details screen (partner itself or tenant manager). Fixed path, so it must stay
+//  before the generated '/{accounting_partnerships}/{subObjects}' route.
+Route::get('partnerships/{partnership_id}/customers', 'AccountPartners\\AccountPartnersController@partnershipCustomers');
 
 Route::prefix('accounts')->group(function () {
         Route::get('/', 'Accounts\AccountsController@index');

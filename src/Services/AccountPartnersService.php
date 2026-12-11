@@ -126,6 +126,114 @@ class AccountPartnersService extends AbstractAccountPartnersService
         ])->sortBy('name')->values()->all();
     }
 
+    /**
+     * Customers of ONE partnership, for the partner details screen.
+     *
+     * Why a separate listing: /account-partners is scoped by AuthorizationScope and the links are created under the
+     * tenant (program owner) account, so the partner itself saw an empty list. Here the access check is explicit:
+     * the viewer must be the partner (partnerships.iam_account_id = current account) or the tenant that owns the
+     * program (partnerships.tenant_account_id = current account, with a partnership manager / admin role). Rows are
+     * only ever read for the one partnership that passed this check.
+     *
+     * Active links only (finished_at null) unless $includeEnded. Search = customer name contains $q.
+     * crm_account_id is only returned when the viewer can actually open that CRM account (AuthorizationScope applied).
+     *
+     * @param string $partnershipUuid public id of the partnership
+     * @param array  $params q, include_ended, page, per_page (max 100), order_by (name|started_at|finished_at|created_at), order_dir (asc|desc)
+     * @return array ['data' => [...], 'meta' => ['pagination' => [...]]]
+     * @throws NotAllowedException
+     */
+    public static function listPartnershipCustomers(string $partnershipUuid, array $params = []): array
+    {
+        $account = UserHelper::currentAccount();
+
+        $partnership = Partnerships::withoutGlobalScope(AuthorizationScope::class)
+            ->where('uuid', $partnershipUuid)
+            ->first();
+
+        $isPartner = $partnership && (int)$partnership->iam_account_id === (int)$account->id;
+        $isTenantManager = $partnership && (int)$partnership->tenant_account_id === (int)$account->id
+            && (UserHelper::hasRole('partnership-manager') || UserHelper::hasRole('accounting-admin') || UserHelper::hasRole('system-admin'));
+
+        //  Same answer for "does not exist" and "not yours", so ids cannot be probed.
+        if (!$isPartner && !$isTenantManager) {
+            throw new NotAllowedException('You are not allowed to see the customers of this partnership.');
+        }
+
+        $page = max(1, (int)($params['page'] ?? 1));
+        $perPage = min(100, max(1, (int)($params['per_page'] ?? 20)));
+        $orderDir = strtolower((string)($params['order_dir'] ?? 'asc')) === 'desc' ? 'desc' : 'asc';
+        $orderBy = in_array($params['order_by'] ?? 'name', ['name', 'started_at', 'finished_at', 'created_at'], true)
+            ? ($params['order_by'] ?? 'name') : 'name';
+        $includeEnded = filter_var($params['include_ended'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $q = trim((string)($params['q'] ?? ''));
+
+        $query = DB::table('accounting_account_partners as ap')
+            ->join('accounting_accounts as aa', 'aa.id', '=', 'ap.accounting_account_id')
+            ->join('iam_accounts as ia', 'ia.id', '=', 'aa.iam_account_id')
+            ->leftJoin('accounting_partnership_roles as pr', 'pr.id', '=', 'ap.partnership_role_id')
+            ->where('ap.partnership_id', $partnership->id)
+            ->whereNull('ap.deleted_at');
+
+        if (!$includeEnded) {
+            $query->whereNull('ap.finished_at');
+        }
+
+        if ($q !== '') {
+            //  Literal contains-match: a typed % or _ must not widen the search.
+            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], mb_substr($q, 0, 100)) . '%';
+            $query->where('ia.name', 'ilike', $like);
+        }
+
+        $total = (clone $query)->count();
+
+        $orderColumn = $orderBy === 'name' ? 'ia.name' : 'ap.' . $orderBy;
+        $rows = $query->orderBy($orderColumn, $orderDir)->orderBy('ap.id')
+            ->forPage($page, $perPage)
+            ->get([
+                'ap.uuid as id', 'ap.started_at', 'ap.finished_at',
+                'aa.uuid as accounting_account_id', 'aa.iam_account_id as iam_account_pk',
+                'ia.uuid as iam_account_id', 'ia.name',
+                'pr.uuid as partnership_role_id', 'pr.name as partnership_role_name',
+            ]);
+
+        //  CRM account of each customer, only when the viewer may open it.
+        $crmByIamAccount = [];
+        $crmModel = '\\NextDeveloper\\CRM\\Database\\Models\\Accounts';
+        if (class_exists($crmModel) && $rows->isNotEmpty()) {
+            $crmByIamAccount = $crmModel::whereIn('iam_account_id', $rows->pluck('iam_account_pk'))
+                ->orderBy('id')
+                ->get(['uuid', 'iam_account_id'])
+                ->unique('iam_account_id')
+                ->pluck('uuid', 'iam_account_id')
+                ->all();
+        }
+
+        $data = $rows->map(fn($row) => [
+            'id'                      => $row->id,
+            'name'                    => $row->name,
+            'iam_account_id'          => $row->iam_account_id,
+            'crm_account_id'          => $crmByIamAccount[$row->iam_account_pk] ?? null,
+            'accounting_account_id'   => $row->accounting_account_id,
+            'partnership_role_id'     => $row->partnership_role_id,
+            'partnership_role_name'   => $row->partnership_role_name,
+            'started_at'              => $row->started_at,
+            'finished_at'             => $row->finished_at,
+            'is_active'               => $row->finished_at === null,
+        ])->values()->all();
+
+        return [
+            'data' => $data,
+            'meta' => ['pagination' => [
+                'total'        => $total,
+                'count'        => count($data),
+                'per_page'     => $perPage,
+                'current_page' => $page,
+                'total_pages'  => (int)ceil($total / $perPage),
+            ]],
+        ];
+    }
+
     // ---------------------------------------------------------------------------------------------------------
     // Multi-tenant signup and the bridge to the legacy partner columns
     //
