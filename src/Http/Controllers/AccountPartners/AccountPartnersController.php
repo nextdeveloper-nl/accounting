@@ -155,6 +155,21 @@ class AccountPartnersController extends AbstractController
     // EDIT AFTER HERE - WARNING: ABOVE THIS LINE MAY BE REGENERATED AND YOU MAY LOSE CODE
 
     /**
+     * Customers of one partnership, visible to the partner itself and to the tenant managers.
+     * Query: q, include_ended, page, per_page, order_by, order_dir. The work is done in the service.
+     *
+     * @param  string  $partnershipId public id (uuid) of the partnership
+     * @param  Request $request
+     * @return mixed|null
+     */
+    public function partnershipCustomers($partnershipId, Request $request)
+    {
+        return $this->withArray(
+            AccountPartnersService::listPartnershipCustomers((string)$partnershipId, $request->query())
+        );
+    }
+
+    /**
      * Customers of the acting tenant for the customer picker: ?q=<at least 3 characters of the customer name>.
      *
      * @param  Request $request
