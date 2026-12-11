@@ -151,7 +151,8 @@ class AccountPartnersService extends AbstractAccountPartnersService
             ->where('uuid', $partnershipUuid)
             ->first();
 
-        $isPartner = $partnership && (int)$partnership->iam_account_id === (int)$account->id;
+        // Only an ACTIVE partnership may see its customers: pending, rejected or revoked partners must not (security review).
+        $isPartner = $partnership && $partnership->status === 'active' && (int)$partnership->iam_account_id === (int)$account->id;
         $isTenantManager = $partnership && (int)$partnership->tenant_account_id === (int)$account->id
             && (UserHelper::hasRole('partnership-manager') || UserHelper::hasRole('accounting-admin') || UserHelper::hasRole('system-admin'));
 
