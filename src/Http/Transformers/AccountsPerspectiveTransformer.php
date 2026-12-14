@@ -29,7 +29,8 @@ class AccountsPerspectiveTransformer extends AbstractAccountsPerspectiveTransfor
         );
 
         if($transformed) {
-            return $transformed;
+            // Balance changes on every payment/usage, so it is never served from the cache.
+            return $this->withBalance($transformed, $model);
         }
 
         $transformed = parent::transform($model);
@@ -70,6 +71,21 @@ class AccountsPerspectiveTransformer extends AbstractAccountsPerspectiveTransfor
             CacheHelper::getKey('AccountsPerspective', $model->uuid, 'Transformed'),
             $transformed
         );
+
+        return $this->withBalance($transformed, $model);
+    }
+
+    /**
+     * The accounting_accounts_perspective view has no balance column, so read it from the
+     * accounting_accounts row (same id) and add it live to the response.
+     */
+    private function withBalance(array $transformed, AccountsPerspective $model): array
+    {
+        $account = Accounts::withoutGlobalScope(AuthorizationScope::class)
+            ->where('id', $model->id)
+            ->first();
+
+        $transformed['balance'] = $account ? $account->balance : null;
 
         return $transformed;
     }
