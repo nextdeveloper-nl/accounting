@@ -76,8 +76,9 @@ class AccountsPerspectiveTransformer extends AbstractAccountsPerspectiveTransfor
     }
 
     /**
-     * The accounting_accounts_perspective view has no balance column, so read it from the
-     * accounting_accounts row (same id) and add it live to the response.
+     * The view exposes balance too, but the transformed array is cached, so override it with
+     * the live value from the accounting_accounts row (same id); this also works before the
+     * view has been updated.
      */
     private function withBalance(array $transformed, AccountsPerspective $model): array
     {

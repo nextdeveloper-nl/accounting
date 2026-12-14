@@ -1,6 +1,7 @@
 -- PostgreSQL
 -- VIEW (reconstructed from database.leo.v4 reference SQL, already consistent with the
 -- current NextDeveloper\Accounting\Database\Models\AccountsPerspective fillable list.)
+-- is_vendor is not part of the live view, so it is not selected here.
 
 create or replace view accounting_accounts_perspective as
 select
@@ -32,7 +33,6 @@ select
     aa.is_integrator,
     aa.is_reseller,
     aa.is_affiliate,
-    aa.is_vendor,
 
     (
         select name from iam_accounts n_ia where n_ia.id = (select n_aa.iam_account_id from accounting_accounts n_aa where n_aa.id = aa.distributor_id )
@@ -49,7 +49,10 @@ select
 
     aa.created_at,
     aa.updated_at,
-    aa.deleted_at
+    aa.deleted_at,
+
+    -- balance must stay the LAST column: create or replace view can only append columns.
+    aa.balance
 from accounting_accounts aa
 inner join iam_accounts ia on aa.iam_account_id = ia.id;
 

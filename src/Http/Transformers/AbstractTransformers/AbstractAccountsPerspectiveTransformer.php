@@ -96,6 +96,7 @@ class AbstractAccountsPerspectiveTransformer extends AbstractTransformer {
 'created_at'  =>  $model->created_at,
 'updated_at'  =>  $model->updated_at,
 'deleted_at'  =>  $model->deleted_at,
+'balance'  =>  $model->balance,
     ]);
     }
 

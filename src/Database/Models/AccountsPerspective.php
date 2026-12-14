@@ -51,6 +51,7 @@ use NextDeveloper\Commons\Database\Traits\HasObject;
 * @property \Carbon\Carbon $created_at
 * @property \Carbon\Carbon $updated_at
 * @property \Carbon\Carbon $deleted_at
+* @property  $balance What the account paid in minus what it used. Available to spend = balance + credit.
 */
 class AccountsPerspective extends Model
 {
@@ -79,6 +80,7 @@ protected $fillable = [
             'tax_office',
             'accounting_identifier',
             'credit',
+            'balance',
             'common_currency_id',
             'common_currency_code',
             'tr_mersis',
