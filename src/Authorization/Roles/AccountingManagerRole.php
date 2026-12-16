@@ -89,6 +89,15 @@ class AccountingManagerRole extends AbstractRole implements IAuthorizationRole
             return;
         }
 
+        //  The accounting manager manages the accounting accounts of every company (it is the role that staff use
+        //  instead of accounting-admin, e.g. to set the partner flags is_reseller / is_distributor ...). The default
+        //  "own rows only" filter below made AbstractAccountsService::update() fail with "We cannot find the related
+        //  object to update" for any account that is not the manager's own. checkUpdatePolicy() already allows the
+        //  update, so the account lookup must not be narrowed either.
+        if ($model->getTable() == 'accounting_accounts') {
+            return;
+        }
+
         //  Every other accounting table (payment gateways with live Stripe / iyzico data, ...) used to fall through
         //  without any filter, so the role saw the rows of every account. Default to the acting account's own rows.
         if (\NextDeveloper\Commons\Helpers\DatabaseHelper::isColumnExists($model->getTable(), 'iam_account_id')) {
