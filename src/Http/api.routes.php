@@ -18,10 +18,10 @@ Route::prefix('accounts')->group(function () {
         Route::get('/', 'Accounts\AccountsController@index');
         Route::get('/actions', 'Accounts\AccountsController@getActions');
 
-Route::get('{accounting_accounts}/tags ', 'Accounts\AccountsController@tags');
-Route::post('{accounting_accounts}/tags ', 'Accounts\AccountsController@saveTags');
-Route::get('{accounting_accounts}/addresses ', 'Accounts\AccountsController@addresses');
-Route::post('{accounting_accounts}/addresses ', 'Accounts\AccountsController@saveAddresses');
+Route::get('{accounting_accounts}/tags', 'Accounts\AccountsController@tags');
+Route::post('{accounting_accounts}/tags', 'Accounts\AccountsController@saveTags');
+Route::get('{accounting_accounts}/addresses', 'Accounts\AccountsController@addresses');
+Route::post('{accounting_accounts}/addresses', 'Accounts\AccountsController@saveAddresses');
 
         Route::get('/{accounting_accounts}/{subObjects}', 'Accounts\AccountsController@relatedObjects');
         Route::get('/{accounting_accounts}', 'Accounts\AccountsController@show');
@@ -37,10 +37,10 @@ Route::prefix('partnerships')->group(function () {
         Route::get('/', 'Partnerships\PartnershipsController@index');
         Route::get('/actions', 'Partnerships\PartnershipsController@getActions');
 
-Route::get('{accounting_partnerships}/tags ', 'Partnerships\PartnershipsController@tags');
-Route::post('{accounting_partnerships}/tags ', 'Partnerships\PartnershipsController@saveTags');
-Route::get('{accounting_partnerships}/addresses ', 'Partnerships\PartnershipsController@addresses');
-Route::post('{accounting_partnerships}/addresses ', 'Partnerships\PartnershipsController@saveAddresses');
+Route::get('{accounting_partnerships}/tags', 'Partnerships\PartnershipsController@tags');
+Route::post('{accounting_partnerships}/tags', 'Partnerships\PartnershipsController@saveTags');
+Route::get('{accounting_partnerships}/addresses', 'Partnerships\PartnershipsController@addresses');
+Route::post('{accounting_partnerships}/addresses', 'Partnerships\PartnershipsController@saveAddresses');
 
         Route::get('/{accounting_partnerships}/{subObjects}', 'Partnerships\PartnershipsController@relatedObjects');
         Route::get('/{accounting_partnerships}', 'Partnerships\PartnershipsController@show');
@@ -56,10 +56,10 @@ Route::prefix('contract-items')->group(function () {
         Route::get('/', 'ContractItems\ContractItemsController@index');
         Route::get('/actions', 'ContractItems\ContractItemsController@getActions');
 
-Route::get('{accounting_contract_items}/tags ', 'ContractItems\ContractItemsController@tags');
-Route::post('{accounting_contract_items}/tags ', 'ContractItems\ContractItemsController@saveTags');
-Route::get('{accounting_contract_items}/addresses ', 'ContractItems\ContractItemsController@addresses');
-Route::post('{accounting_contract_items}/addresses ', 'ContractItems\ContractItemsController@saveAddresses');
+Route::get('{accounting_contract_items}/tags', 'ContractItems\ContractItemsController@tags');
+Route::post('{accounting_contract_items}/tags', 'ContractItems\ContractItemsController@saveTags');
+Route::get('{accounting_contract_items}/addresses', 'ContractItems\ContractItemsController@addresses');
+Route::post('{accounting_contract_items}/addresses', 'ContractItems\ContractItemsController@saveAddresses');
 
         Route::get('/{accounting_contract_items}/{subObjects}', 'ContractItems\ContractItemsController@relatedObjects');
         Route::get('/{accounting_contract_items}', 'ContractItems\ContractItemsController@show');
@@ -75,10 +75,10 @@ Route::prefix('contracts')->group(function () {
         Route::get('/', 'Contracts\ContractsController@index');
         Route::get('/actions', 'Contracts\ContractsController@getActions');
 
-Route::get('{accounting_contracts}/tags ', 'Contracts\ContractsController@tags');
-Route::post('{accounting_contracts}/tags ', 'Contracts\ContractsController@saveTags');
-Route::get('{accounting_contracts}/addresses ', 'Contracts\ContractsController@addresses');
-Route::post('{accounting_contracts}/addresses ', 'Contracts\ContractsController@saveAddresses');
+Route::get('{accounting_contracts}/tags', 'Contracts\ContractsController@tags');
+Route::post('{accounting_contracts}/tags', 'Contracts\ContractsController@saveTags');
+Route::get('{accounting_contracts}/addresses', 'Contracts\ContractsController@addresses');
+Route::post('{accounting_contracts}/addresses', 'Contracts\ContractsController@saveAddresses');
 
         Route::get('/{accounting_contracts}/{subObjects}', 'Contracts\ContractsController@relatedObjects');
         Route::get('/{accounting_contracts}', 'Contracts\ContractsController@show');
@@ -94,10 +94,10 @@ Route::prefix('invoice-items')->group(function () {
         Route::get('/', 'InvoiceItems\InvoiceItemsController@index');
         Route::get('/actions', 'InvoiceItems\InvoiceItemsController@getActions');
 
-Route::get('{accounting_invoice_items}/tags ', 'InvoiceItems\InvoiceItemsController@tags');
-Route::post('{accounting_invoice_items}/tags ', 'InvoiceItems\InvoiceItemsController@saveTags');
-Route::get('{accounting_invoice_items}/addresses ', 'InvoiceItems\InvoiceItemsController@addresses');
-Route::post('{accounting_invoice_items}/addresses ', 'InvoiceItems\InvoiceItemsController@saveAddresses');
+Route::get('{accounting_invoice_items}/tags', 'InvoiceItems\InvoiceItemsController@tags');
+Route::post('{accounting_invoice_items}/tags', 'InvoiceItems\InvoiceItemsController@saveTags');
+Route::get('{accounting_invoice_items}/addresses', 'InvoiceItems\InvoiceItemsController@addresses');
+Route::post('{accounting_invoice_items}/addresses', 'InvoiceItems\InvoiceItemsController@saveAddresses');
 
         Route::get('/{accounting_invoice_items}/{subObjects}', 'InvoiceItems\InvoiceItemsController@relatedObjects');
         Route::get('/{accounting_invoice_items}', 'InvoiceItems\InvoiceItemsController@show');
@@ -113,10 +113,10 @@ Route::prefix('invoices')->group(function () {
         Route::get('/', 'Invoices\InvoicesController@index');
         Route::get('/actions', 'Invoices\InvoicesController@getActions');
 
-Route::get('{accounting_invoices}/tags ', 'Invoices\InvoicesController@tags');
-Route::post('{accounting_invoices}/tags ', 'Invoices\InvoicesController@saveTags');
-Route::get('{accounting_invoices}/addresses ', 'Invoices\InvoicesController@addresses');
-Route::post('{accounting_invoices}/addresses ', 'Invoices\InvoicesController@saveAddresses');
+Route::get('{accounting_invoices}/tags', 'Invoices\InvoicesController@tags');
+Route::post('{accounting_invoices}/tags', 'Invoices\InvoicesController@saveTags');
+Route::get('{accounting_invoices}/addresses', 'Invoices\InvoicesController@addresses');
+Route::post('{accounting_invoices}/addresses', 'Invoices\InvoicesController@saveAddresses');
 
         Route::get('/{accounting_invoices}/{subObjects}', 'Invoices\InvoicesController@relatedObjects');
         Route::get('/{accounting_invoices}', 'Invoices\InvoicesController@show');
@@ -132,10 +132,10 @@ Route::prefix('partner-assignments')->group(function () {
         Route::get('/', 'PartnerAssignments\PartnerAssignmentsController@index');
         Route::get('/actions', 'PartnerAssignments\PartnerAssignmentsController@getActions');
 
-Route::get('{accounting_partner_assignments}/tags ', 'PartnerAssignments\PartnerAssignmentsController@tags');
-Route::post('{accounting_partner_assignments}/tags ', 'PartnerAssignments\PartnerAssignmentsController@saveTags');
-Route::get('{accounting_partner_assignments}/addresses ', 'PartnerAssignments\PartnerAssignmentsController@addresses');
-Route::post('{accounting_partner_assignments}/addresses ', 'PartnerAssignments\PartnerAssignmentsController@saveAddresses');
+Route::get('{accounting_partner_assignments}/tags', 'PartnerAssignments\PartnerAssignmentsController@tags');
+Route::post('{accounting_partner_assignments}/tags', 'PartnerAssignments\PartnerAssignmentsController@saveTags');
+Route::get('{accounting_partner_assignments}/addresses', 'PartnerAssignments\PartnerAssignmentsController@addresses');
+Route::post('{accounting_partner_assignments}/addresses', 'PartnerAssignments\PartnerAssignmentsController@saveAddresses');
 
         Route::get('/{accounting_partner_assignments}/{subObjects}', 'PartnerAssignments\PartnerAssignmentsController@relatedObjects');
         Route::get('/{accounting_partner_assignments}', 'PartnerAssignments\PartnerAssignmentsController@show');
@@ -151,10 +151,10 @@ Route::prefix('payment-checkout-sessions')->group(function () {
         Route::get('/', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@index');
         Route::get('/actions', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@getActions');
 
-Route::get('{apcs}/tags ', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@tags');
-Route::post('{apcs}/tags ', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@saveTags');
-Route::get('{apcs}/addresses ', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@addresses');
-Route::post('{apcs}/addresses ', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@saveAddresses');
+Route::get('{apcs}/tags', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@tags');
+Route::post('{apcs}/tags', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@saveTags');
+Route::get('{apcs}/addresses', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@addresses');
+Route::post('{apcs}/addresses', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@saveAddresses');
 
         Route::get('/{apcs}/{subObjects}', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@relatedObjects');
         Route::get('/{apcs}', 'PaymentCheckoutSessions\PaymentCheckoutSessionsController@show');
@@ -170,10 +170,10 @@ Route::prefix('payment-gateway-messages')->group(function () {
         Route::get('/', 'PaymentGatewayMessages\PaymentGatewayMessagesController@index');
         Route::get('/actions', 'PaymentGatewayMessages\PaymentGatewayMessagesController@getActions');
 
-Route::get('{apgm}/tags ', 'PaymentGatewayMessages\PaymentGatewayMessagesController@tags');
-Route::post('{apgm}/tags ', 'PaymentGatewayMessages\PaymentGatewayMessagesController@saveTags');
-Route::get('{apgm}/addresses ', 'PaymentGatewayMessages\PaymentGatewayMessagesController@addresses');
-Route::post('{apgm}/addresses ', 'PaymentGatewayMessages\PaymentGatewayMessagesController@saveAddresses');
+Route::get('{apgm}/tags', 'PaymentGatewayMessages\PaymentGatewayMessagesController@tags');
+Route::post('{apgm}/tags', 'PaymentGatewayMessages\PaymentGatewayMessagesController@saveTags');
+Route::get('{apgm}/addresses', 'PaymentGatewayMessages\PaymentGatewayMessagesController@addresses');
+Route::post('{apgm}/addresses', 'PaymentGatewayMessages\PaymentGatewayMessagesController@saveAddresses');
 
         Route::get('/{apgm}/{subObjects}', 'PaymentGatewayMessages\PaymentGatewayMessagesController@relatedObjects');
         Route::get('/{apgm}', 'PaymentGatewayMessages\PaymentGatewayMessagesController@show');
@@ -189,10 +189,10 @@ Route::prefix('payment-gateways')->group(function () {
         Route::get('/', 'PaymentGateways\PaymentGatewaysController@index');
         Route::get('/actions', 'PaymentGateways\PaymentGatewaysController@getActions');
 
-Route::get('{accounting_payment_gateways}/tags ', 'PaymentGateways\PaymentGatewaysController@tags');
-Route::post('{accounting_payment_gateways}/tags ', 'PaymentGateways\PaymentGatewaysController@saveTags');
-Route::get('{accounting_payment_gateways}/addresses ', 'PaymentGateways\PaymentGatewaysController@addresses');
-Route::post('{accounting_payment_gateways}/addresses ', 'PaymentGateways\PaymentGatewaysController@saveAddresses');
+Route::get('{accounting_payment_gateways}/tags', 'PaymentGateways\PaymentGatewaysController@tags');
+Route::post('{accounting_payment_gateways}/tags', 'PaymentGateways\PaymentGatewaysController@saveTags');
+Route::get('{accounting_payment_gateways}/addresses', 'PaymentGateways\PaymentGatewaysController@addresses');
+Route::post('{accounting_payment_gateways}/addresses', 'PaymentGateways\PaymentGatewaysController@saveAddresses');
 
         Route::get('/{accounting_payment_gateways}/{subObjects}', 'PaymentGateways\PaymentGatewaysController@relatedObjects');
         Route::get('/{accounting_payment_gateways}', 'PaymentGateways\PaymentGatewaysController@show');
@@ -208,10 +208,10 @@ Route::prefix('promo-codes')->group(function () {
         Route::get('/', 'PromoCodes\PromoCodesController@index');
         Route::get('/actions', 'PromoCodes\PromoCodesController@getActions');
 
-Route::get('{accounting_promo_codes}/tags ', 'PromoCodes\PromoCodesController@tags');
-Route::post('{accounting_promo_codes}/tags ', 'PromoCodes\PromoCodesController@saveTags');
-Route::get('{accounting_promo_codes}/addresses ', 'PromoCodes\PromoCodesController@addresses');
-Route::post('{accounting_promo_codes}/addresses ', 'PromoCodes\PromoCodesController@saveAddresses');
+Route::get('{accounting_promo_codes}/tags', 'PromoCodes\PromoCodesController@tags');
+Route::post('{accounting_promo_codes}/tags', 'PromoCodes\PromoCodesController@saveTags');
+Route::get('{accounting_promo_codes}/addresses', 'PromoCodes\PromoCodesController@addresses');
+Route::post('{accounting_promo_codes}/addresses', 'PromoCodes\PromoCodesController@saveAddresses');
 
         Route::get('/{accounting_promo_codes}/{subObjects}', 'PromoCodes\PromoCodesController@relatedObjects');
         Route::get('/{accounting_promo_codes}', 'PromoCodes\PromoCodesController@show');
@@ -227,10 +227,10 @@ Route::prefix('transactions')->group(function () {
         Route::get('/', 'Transactions\TransactionsController@index');
         Route::get('/actions', 'Transactions\TransactionsController@getActions');
 
-Route::get('{accounting_transactions}/tags ', 'Transactions\TransactionsController@tags');
-Route::post('{accounting_transactions}/tags ', 'Transactions\TransactionsController@saveTags');
-Route::get('{accounting_transactions}/addresses ', 'Transactions\TransactionsController@addresses');
-Route::post('{accounting_transactions}/addresses ', 'Transactions\TransactionsController@saveAddresses');
+Route::get('{accounting_transactions}/tags', 'Transactions\TransactionsController@tags');
+Route::post('{accounting_transactions}/tags', 'Transactions\TransactionsController@saveTags');
+Route::get('{accounting_transactions}/addresses', 'Transactions\TransactionsController@addresses');
+Route::post('{accounting_transactions}/addresses', 'Transactions\TransactionsController@saveAddresses');
 
         Route::get('/{accounting_transactions}/{subObjects}', 'Transactions\TransactionsController@relatedObjects');
         Route::get('/{accounting_transactions}', 'Transactions\TransactionsController@show');
@@ -246,10 +246,10 @@ Route::prefix('credit-cards')->group(function () {
         Route::get('/', 'CreditCards\CreditCardsController@index');
         Route::get('/actions', 'CreditCards\CreditCardsController@getActions');
 
-Route::get('{accounting_credit_cards}/tags ', 'CreditCards\CreditCardsController@tags');
-Route::post('{accounting_credit_cards}/tags ', 'CreditCards\CreditCardsController@saveTags');
-Route::get('{accounting_credit_cards}/addresses ', 'CreditCards\CreditCardsController@addresses');
-Route::post('{accounting_credit_cards}/addresses ', 'CreditCards\CreditCardsController@saveAddresses');
+Route::get('{accounting_credit_cards}/tags', 'CreditCards\CreditCardsController@tags');
+Route::post('{accounting_credit_cards}/tags', 'CreditCards\CreditCardsController@saveTags');
+Route::get('{accounting_credit_cards}/addresses', 'CreditCards\CreditCardsController@addresses');
+Route::post('{accounting_credit_cards}/addresses', 'CreditCards\CreditCardsController@saveAddresses');
 
         Route::get('/{accounting_credit_cards}/{subObjects}', 'CreditCards\CreditCardsController@relatedObjects');
         Route::get('/{accounting_credit_cards}', 'CreditCards\CreditCardsController@show');
@@ -265,10 +265,10 @@ Route::prefix('credit-transactions')->group(function () {
         Route::get('/', 'CreditTransactions\CreditTransactionsController@index');
         Route::get('/actions', 'CreditTransactions\CreditTransactionsController@getActions');
 
-Route::get('{accounting_credit_transactions}/tags ', 'CreditTransactions\CreditTransactionsController@tags');
-Route::post('{accounting_credit_transactions}/tags ', 'CreditTransactions\CreditTransactionsController@saveTags');
-Route::get('{accounting_credit_transactions}/addresses ', 'CreditTransactions\CreditTransactionsController@addresses');
-Route::post('{accounting_credit_transactions}/addresses ', 'CreditTransactions\CreditTransactionsController@saveAddresses');
+Route::get('{accounting_credit_transactions}/tags', 'CreditTransactions\CreditTransactionsController@tags');
+Route::post('{accounting_credit_transactions}/tags', 'CreditTransactions\CreditTransactionsController@saveTags');
+Route::get('{accounting_credit_transactions}/addresses', 'CreditTransactions\CreditTransactionsController@addresses');
+Route::post('{accounting_credit_transactions}/addresses', 'CreditTransactions\CreditTransactionsController@saveAddresses');
 
         Route::get('/{accounting_credit_transactions}/{subObjects}', 'CreditTransactions\CreditTransactionsController@relatedObjects');
         Route::get('/{accounting_credit_transactions}', 'CreditTransactions\CreditTransactionsController@show');
@@ -284,10 +284,10 @@ Route::prefix('accounts-perspective')->group(function () {
         Route::get('/', 'AccountsPerspective\AccountsPerspectiveController@index');
         Route::get('/actions', 'AccountsPerspective\AccountsPerspectiveController@getActions');
 
-Route::get('{accounting_accounts_perspective}/tags ', 'AccountsPerspective\AccountsPerspectiveController@tags');
-Route::post('{accounting_accounts_perspective}/tags ', 'AccountsPerspective\AccountsPerspectiveController@saveTags');
-Route::get('{accounting_accounts_perspective}/addresses ', 'AccountsPerspective\AccountsPerspectiveController@addresses');
-Route::post('{accounting_accounts_perspective}/addresses ', 'AccountsPerspective\AccountsPerspectiveController@saveAddresses');
+Route::get('{accounting_accounts_perspective}/tags', 'AccountsPerspective\AccountsPerspectiveController@tags');
+Route::post('{accounting_accounts_perspective}/tags', 'AccountsPerspective\AccountsPerspectiveController@saveTags');
+Route::get('{accounting_accounts_perspective}/addresses', 'AccountsPerspective\AccountsPerspectiveController@addresses');
+Route::post('{accounting_accounts_perspective}/addresses', 'AccountsPerspective\AccountsPerspectiveController@saveAddresses');
 
         Route::get('/{accounting_accounts_perspective}/{subObjects}', 'AccountsPerspective\AccountsPerspectiveController@relatedObjects');
         Route::get('/{accounting_accounts_perspective}', 'AccountsPerspective\AccountsPerspectiveController@show');
@@ -303,10 +303,10 @@ Route::prefix('affiliates-perspective')->group(function () {
         Route::get('/', 'AffiliatesPerspective\AffiliatesPerspectiveController@index');
         Route::get('/actions', 'AffiliatesPerspective\AffiliatesPerspectiveController@getActions');
 
-Route::get('{aap}/tags ', 'AffiliatesPerspective\AffiliatesPerspectiveController@tags');
-Route::post('{aap}/tags ', 'AffiliatesPerspective\AffiliatesPerspectiveController@saveTags');
-Route::get('{aap}/addresses ', 'AffiliatesPerspective\AffiliatesPerspectiveController@addresses');
-Route::post('{aap}/addresses ', 'AffiliatesPerspective\AffiliatesPerspectiveController@saveAddresses');
+Route::get('{aap}/tags', 'AffiliatesPerspective\AffiliatesPerspectiveController@tags');
+Route::post('{aap}/tags', 'AffiliatesPerspective\AffiliatesPerspectiveController@saveTags');
+Route::get('{aap}/addresses', 'AffiliatesPerspective\AffiliatesPerspectiveController@addresses');
+Route::post('{aap}/addresses', 'AffiliatesPerspective\AffiliatesPerspectiveController@saveAddresses');
 
         Route::get('/{aap}/{subObjects}', 'AffiliatesPerspective\AffiliatesPerspectiveController@relatedObjects');
         Route::get('/{aap}', 'AffiliatesPerspective\AffiliatesPerspectiveController@show');
@@ -322,10 +322,10 @@ Route::prefix('contract-items-perspective')->group(function () {
         Route::get('/', 'ContractItemsPerspective\ContractItemsPerspectiveController@index');
         Route::get('/actions', 'ContractItemsPerspective\ContractItemsPerspectiveController@getActions');
 
-Route::get('{acip}/tags ', 'ContractItemsPerspective\ContractItemsPerspectiveController@tags');
-Route::post('{acip}/tags ', 'ContractItemsPerspective\ContractItemsPerspectiveController@saveTags');
-Route::get('{acip}/addresses ', 'ContractItemsPerspective\ContractItemsPerspectiveController@addresses');
-Route::post('{acip}/addresses ', 'ContractItemsPerspective\ContractItemsPerspectiveController@saveAddresses');
+Route::get('{acip}/tags', 'ContractItemsPerspective\ContractItemsPerspectiveController@tags');
+Route::post('{acip}/tags', 'ContractItemsPerspective\ContractItemsPerspectiveController@saveTags');
+Route::get('{acip}/addresses', 'ContractItemsPerspective\ContractItemsPerspectiveController@addresses');
+Route::post('{acip}/addresses', 'ContractItemsPerspective\ContractItemsPerspectiveController@saveAddresses');
 
         Route::get('/{acip}/{subObjects}', 'ContractItemsPerspective\ContractItemsPerspectiveController@relatedObjects');
         Route::get('/{acip}', 'ContractItemsPerspective\ContractItemsPerspectiveController@show');
@@ -341,10 +341,10 @@ Route::prefix('contracts-perspective')->group(function () {
         Route::get('/', 'ContractsPerspective\ContractsPerspectiveController@index');
         Route::get('/actions', 'ContractsPerspective\ContractsPerspectiveController@getActions');
 
-Route::get('{accounting_contracts_perspective}/tags ', 'ContractsPerspective\ContractsPerspectiveController@tags');
-Route::post('{accounting_contracts_perspective}/tags ', 'ContractsPerspective\ContractsPerspectiveController@saveTags');
-Route::get('{accounting_contracts_perspective}/addresses ', 'ContractsPerspective\ContractsPerspectiveController@addresses');
-Route::post('{accounting_contracts_perspective}/addresses ', 'ContractsPerspective\ContractsPerspectiveController@saveAddresses');
+Route::get('{accounting_contracts_perspective}/tags', 'ContractsPerspective\ContractsPerspectiveController@tags');
+Route::post('{accounting_contracts_perspective}/tags', 'ContractsPerspective\ContractsPerspectiveController@saveTags');
+Route::get('{accounting_contracts_perspective}/addresses', 'ContractsPerspective\ContractsPerspectiveController@addresses');
+Route::post('{accounting_contracts_perspective}/addresses', 'ContractsPerspective\ContractsPerspectiveController@saveAddresses');
 
         Route::get('/{accounting_contracts_perspective}/{subObjects}', 'ContractsPerspective\ContractsPerspectiveController@relatedObjects');
         Route::get('/{accounting_contracts_perspective}', 'ContractsPerspective\ContractsPerspectiveController@show');
@@ -360,10 +360,10 @@ Route::prefix('integrators-perspective')->group(function () {
         Route::get('/', 'IntegratorsPerspective\IntegratorsPerspectiveController@index');
         Route::get('/actions', 'IntegratorsPerspective\IntegratorsPerspectiveController@getActions');
 
-Route::get('{aip}/tags ', 'IntegratorsPerspective\IntegratorsPerspectiveController@tags');
-Route::post('{aip}/tags ', 'IntegratorsPerspective\IntegratorsPerspectiveController@saveTags');
-Route::get('{aip}/addresses ', 'IntegratorsPerspective\IntegratorsPerspectiveController@addresses');
-Route::post('{aip}/addresses ', 'IntegratorsPerspective\IntegratorsPerspectiveController@saveAddresses');
+Route::get('{aip}/tags', 'IntegratorsPerspective\IntegratorsPerspectiveController@tags');
+Route::post('{aip}/tags', 'IntegratorsPerspective\IntegratorsPerspectiveController@saveTags');
+Route::get('{aip}/addresses', 'IntegratorsPerspective\IntegratorsPerspectiveController@addresses');
+Route::post('{aip}/addresses', 'IntegratorsPerspective\IntegratorsPerspectiveController@saveAddresses');
 
         Route::get('/{aip}/{subObjects}', 'IntegratorsPerspective\IntegratorsPerspectiveController@relatedObjects');
         Route::get('/{aip}', 'IntegratorsPerspective\IntegratorsPerspectiveController@show');
@@ -379,10 +379,10 @@ Route::prefix('distributors-perspective')->group(function () {
         Route::get('/', 'DistributorsPerspective\DistributorsPerspectiveController@index');
         Route::get('/actions', 'DistributorsPerspective\DistributorsPerspectiveController@getActions');
 
-Route::get('{adp}/tags ', 'DistributorsPerspective\DistributorsPerspectiveController@tags');
-Route::post('{adp}/tags ', 'DistributorsPerspective\DistributorsPerspectiveController@saveTags');
-Route::get('{adp}/addresses ', 'DistributorsPerspective\DistributorsPerspectiveController@addresses');
-Route::post('{adp}/addresses ', 'DistributorsPerspective\DistributorsPerspectiveController@saveAddresses');
+Route::get('{adp}/tags', 'DistributorsPerspective\DistributorsPerspectiveController@tags');
+Route::post('{adp}/tags', 'DistributorsPerspective\DistributorsPerspectiveController@saveTags');
+Route::get('{adp}/addresses', 'DistributorsPerspective\DistributorsPerspectiveController@addresses');
+Route::post('{adp}/addresses', 'DistributorsPerspective\DistributorsPerspectiveController@saveAddresses');
 
         Route::get('/{adp}/{subObjects}', 'DistributorsPerspective\DistributorsPerspectiveController@relatedObjects');
         Route::get('/{adp}', 'DistributorsPerspective\DistributorsPerspectiveController@show');
@@ -398,10 +398,10 @@ Route::prefix('invoice-items-perspective')->group(function () {
         Route::get('/', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@index');
         Route::get('/actions', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@getActions');
 
-Route::get('{aiip}/tags ', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@tags');
-Route::post('{aiip}/tags ', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@saveTags');
-Route::get('{aiip}/addresses ', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@addresses');
-Route::post('{aiip}/addresses ', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@saveAddresses');
+Route::get('{aiip}/tags', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@tags');
+Route::post('{aiip}/tags', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@saveTags');
+Route::get('{aiip}/addresses', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@addresses');
+Route::post('{aiip}/addresses', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@saveAddresses');
 
         Route::get('/{aiip}/{subObjects}', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@relatedObjects');
         Route::get('/{aiip}', 'InvoiceItemsPerspective\InvoiceItemsPerspectiveController@show');
@@ -417,10 +417,10 @@ Route::prefix('invoices-perspective')->group(function () {
         Route::get('/', 'InvoicesPerspective\InvoicesPerspectiveController@index');
         Route::get('/actions', 'InvoicesPerspective\InvoicesPerspectiveController@getActions');
 
-Route::get('{accounting_invoices_perspective}/tags ', 'InvoicesPerspective\InvoicesPerspectiveController@tags');
-Route::post('{accounting_invoices_perspective}/tags ', 'InvoicesPerspective\InvoicesPerspectiveController@saveTags');
-Route::get('{accounting_invoices_perspective}/addresses ', 'InvoicesPerspective\InvoicesPerspectiveController@addresses');
-Route::post('{accounting_invoices_perspective}/addresses ', 'InvoicesPerspective\InvoicesPerspectiveController@saveAddresses');
+Route::get('{accounting_invoices_perspective}/tags', 'InvoicesPerspective\InvoicesPerspectiveController@tags');
+Route::post('{accounting_invoices_perspective}/tags', 'InvoicesPerspective\InvoicesPerspectiveController@saveTags');
+Route::get('{accounting_invoices_perspective}/addresses', 'InvoicesPerspective\InvoicesPerspectiveController@addresses');
+Route::post('{accounting_invoices_perspective}/addresses', 'InvoicesPerspective\InvoicesPerspectiveController@saveAddresses');
 
         Route::get('/{accounting_invoices_perspective}/{subObjects}', 'InvoicesPerspective\InvoicesPerspectiveController@relatedObjects');
         Route::get('/{accounting_invoices_perspective}', 'InvoicesPerspective\InvoicesPerspectiveController@show');
@@ -436,10 +436,10 @@ Route::prefix('monthly-paid-invoices-performance')->group(function () {
         Route::get('/', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@index');
         Route::get('/actions', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@getActions');
 
-Route::get('{ampip}/tags ', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@tags');
-Route::post('{ampip}/tags ', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@saveTags');
-Route::get('{ampip}/addresses ', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@addresses');
-Route::post('{ampip}/addresses ', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@saveAddresses');
+Route::get('{ampip}/tags', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@tags');
+Route::post('{ampip}/tags', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@saveTags');
+Route::get('{ampip}/addresses', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@addresses');
+Route::post('{ampip}/addresses', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@saveAddresses');
 
         Route::get('/{ampip}/{subObjects}', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@relatedObjects');
         Route::get('/{ampip}', 'MonthlyPaidInvoicesPerformance\MonthlyPaidInvoicesPerformanceController@show');
@@ -455,10 +455,10 @@ Route::prefix('partnerships-perspective')->group(function () {
         Route::get('/', 'PartnershipsPerspective\PartnershipsPerspectiveController@index');
         Route::get('/actions', 'PartnershipsPerspective\PartnershipsPerspectiveController@getActions');
 
-Route::get('{app}/tags ', 'PartnershipsPerspective\PartnershipsPerspectiveController@tags');
-Route::post('{app}/tags ', 'PartnershipsPerspective\PartnershipsPerspectiveController@saveTags');
-Route::get('{app}/addresses ', 'PartnershipsPerspective\PartnershipsPerspectiveController@addresses');
-Route::post('{app}/addresses ', 'PartnershipsPerspective\PartnershipsPerspectiveController@saveAddresses');
+Route::get('{app}/tags', 'PartnershipsPerspective\PartnershipsPerspectiveController@tags');
+Route::post('{app}/tags', 'PartnershipsPerspective\PartnershipsPerspectiveController@saveTags');
+Route::get('{app}/addresses', 'PartnershipsPerspective\PartnershipsPerspectiveController@addresses');
+Route::post('{app}/addresses', 'PartnershipsPerspective\PartnershipsPerspectiveController@saveAddresses');
 
         Route::get('/{app}/{subObjects}', 'PartnershipsPerspective\PartnershipsPerspectiveController@relatedObjects');
         Route::get('/{app}', 'PartnershipsPerspective\PartnershipsPerspectiveController@show');
@@ -474,10 +474,10 @@ Route::prefix('sales-partners-perspective')->group(function () {
         Route::get('/', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@index');
         Route::get('/actions', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@getActions');
 
-Route::get('{aspp}/tags ', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@tags');
-Route::post('{aspp}/tags ', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@saveTags');
-Route::get('{aspp}/addresses ', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@addresses');
-Route::post('{aspp}/addresses ', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@saveAddresses');
+Route::get('{aspp}/tags', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@tags');
+Route::post('{aspp}/tags', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@saveTags');
+Route::get('{aspp}/addresses', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@addresses');
+Route::post('{aspp}/addresses', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@saveAddresses');
 
         Route::get('/{aspp}/{subObjects}', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@relatedObjects');
         Route::get('/{aspp}', 'SalesPartnersPerspective\SalesPartnersPerspectiveController@show');
@@ -493,10 +493,10 @@ Route::prefix('vendors-perspective')->group(function () {
         Route::get('/', 'VendorsPerspective\VendorsPerspectiveController@index');
         Route::get('/actions', 'VendorsPerspective\VendorsPerspectiveController@getActions');
 
-Route::get('{accounting_vendors_perspective}/tags ', 'VendorsPerspective\VendorsPerspectiveController@tags');
-Route::post('{accounting_vendors_perspective}/tags ', 'VendorsPerspective\VendorsPerspectiveController@saveTags');
-Route::get('{accounting_vendors_perspective}/addresses ', 'VendorsPerspective\VendorsPerspectiveController@addresses');
-Route::post('{accounting_vendors_perspective}/addresses ', 'VendorsPerspective\VendorsPerspectiveController@saveAddresses');
+Route::get('{accounting_vendors_perspective}/tags', 'VendorsPerspective\VendorsPerspectiveController@tags');
+Route::post('{accounting_vendors_perspective}/tags', 'VendorsPerspective\VendorsPerspectiveController@saveTags');
+Route::get('{accounting_vendors_perspective}/addresses', 'VendorsPerspective\VendorsPerspectiveController@addresses');
+Route::post('{accounting_vendors_perspective}/addresses', 'VendorsPerspective\VendorsPerspectiveController@saveAddresses');
 
         Route::get('/{accounting_vendors_perspective}/{subObjects}', 'VendorsPerspective\VendorsPerspectiveController@relatedObjects');
         Route::get('/{accounting_vendors_perspective}', 'VendorsPerspective\VendorsPerspectiveController@show');
@@ -512,10 +512,10 @@ Route::prefix('weekly-paid-invoices-performance')->group(function () {
         Route::get('/', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@index');
         Route::get('/actions', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@getActions');
 
-Route::get('{awpip}/tags ', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@tags');
-Route::post('{awpip}/tags ', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@saveTags');
-Route::get('{awpip}/addresses ', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@addresses');
-Route::post('{awpip}/addresses ', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@saveAddresses');
+Route::get('{awpip}/tags', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@tags');
+Route::post('{awpip}/tags', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@saveTags');
+Route::get('{awpip}/addresses', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@addresses');
+Route::post('{awpip}/addresses', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@saveAddresses');
 
         Route::get('/{awpip}/{subObjects}', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@relatedObjects');
         Route::get('/{awpip}', 'WeeklyPaidInvoicesPerformance\WeeklyPaidInvoicesPerformanceController@show');
@@ -612,10 +612,10 @@ Route::prefix('partner-programs')->group(function () {
         Route::get('/', 'PartnerPrograms\PartnerProgramsController@index');
         Route::get('/actions', 'PartnerPrograms\PartnerProgramsController@getActions');
 
-Route::get('{accounting_partner_programs}/tags ', 'PartnerPrograms\PartnerProgramsController@tags');
-Route::post('{accounting_partner_programs}/tags ', 'PartnerPrograms\PartnerProgramsController@saveTags');
-Route::get('{accounting_partner_programs}/addresses ', 'PartnerPrograms\PartnerProgramsController@addresses');
-Route::post('{accounting_partner_programs}/addresses ', 'PartnerPrograms\PartnerProgramsController@saveAddresses');
+Route::get('{accounting_partner_programs}/tags', 'PartnerPrograms\PartnerProgramsController@tags');
+Route::post('{accounting_partner_programs}/tags', 'PartnerPrograms\PartnerProgramsController@saveTags');
+Route::get('{accounting_partner_programs}/addresses', 'PartnerPrograms\PartnerProgramsController@addresses');
+Route::post('{accounting_partner_programs}/addresses', 'PartnerPrograms\PartnerProgramsController@saveAddresses');
 
         Route::get('/{accounting_partner_programs}/{subObjects}', 'PartnerPrograms\PartnerProgramsController@relatedObjects');
         Route::get('/{accounting_partner_programs}', 'PartnerPrograms\PartnerProgramsController@show');
@@ -631,10 +631,10 @@ Route::prefix('partnership-roles')->group(function () {
         Route::get('/', 'PartnershipRoles\PartnershipRolesController@index');
         Route::get('/actions', 'PartnershipRoles\PartnershipRolesController@getActions');
 
-Route::get('{accounting_partnership_roles}/tags ', 'PartnershipRoles\PartnershipRolesController@tags');
-Route::post('{accounting_partnership_roles}/tags ', 'PartnershipRoles\PartnershipRolesController@saveTags');
-Route::get('{accounting_partnership_roles}/addresses ', 'PartnershipRoles\PartnershipRolesController@addresses');
-Route::post('{accounting_partnership_roles}/addresses ', 'PartnershipRoles\PartnershipRolesController@saveAddresses');
+Route::get('{accounting_partnership_roles}/tags', 'PartnershipRoles\PartnershipRolesController@tags');
+Route::post('{accounting_partnership_roles}/tags', 'PartnershipRoles\PartnershipRolesController@saveTags');
+Route::get('{accounting_partnership_roles}/addresses', 'PartnershipRoles\PartnershipRolesController@addresses');
+Route::post('{accounting_partnership_roles}/addresses', 'PartnershipRoles\PartnershipRolesController@saveAddresses');
 
         Route::get('/{accounting_partnership_roles}/{subObjects}', 'PartnershipRoles\PartnershipRolesController@relatedObjects');
         Route::get('/{accounting_partnership_roles}', 'PartnershipRoles\PartnershipRolesController@show');
@@ -650,10 +650,10 @@ Route::prefix('partnership-role-assignments')->group(function () {
         Route::get('/', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@index');
         Route::get('/actions', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@getActions');
 
-Route::get('{partnership_role_assignments}/tags ', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@tags');
-Route::post('{partnership_role_assignments}/tags ', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@saveTags');
-Route::get('{partnership_role_assignments}/addresses ', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@addresses');
-Route::post('{partnership_role_assignments}/addresses ', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@saveAddresses');
+Route::get('{partnership_role_assignments}/tags', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@tags');
+Route::post('{partnership_role_assignments}/tags', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@saveTags');
+Route::get('{partnership_role_assignments}/addresses', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@addresses');
+Route::post('{partnership_role_assignments}/addresses', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@saveAddresses');
 
         Route::get('/{partnership_role_assignments}/{subObjects}', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@relatedObjects');
         Route::get('/{partnership_role_assignments}', 'PartnershipRoleAssignments\PartnershipRoleAssignmentsController@show');
@@ -669,10 +669,10 @@ Route::prefix('account-partners')->group(function () {
         Route::get('/', 'AccountPartners\AccountPartnersController@index');
         Route::get('/actions', 'AccountPartners\AccountPartnersController@getActions');
 
-Route::get('{accounting_account_partners}/tags ', 'AccountPartners\AccountPartnersController@tags');
-Route::post('{accounting_account_partners}/tags ', 'AccountPartners\AccountPartnersController@saveTags');
-Route::get('{accounting_account_partners}/addresses ', 'AccountPartners\AccountPartnersController@addresses');
-Route::post('{accounting_account_partners}/addresses ', 'AccountPartners\AccountPartnersController@saveAddresses');
+Route::get('{accounting_account_partners}/tags', 'AccountPartners\AccountPartnersController@tags');
+Route::post('{accounting_account_partners}/tags', 'AccountPartners\AccountPartnersController@saveTags');
+Route::get('{accounting_account_partners}/addresses', 'AccountPartners\AccountPartnersController@addresses');
+Route::post('{accounting_account_partners}/addresses', 'AccountPartners\AccountPartnersController@saveAddresses');
 
         Route::get('/{accounting_account_partners}/{subObjects}', 'AccountPartners\AccountPartnersController@relatedObjects');
         Route::get('/{accounting_account_partners}', 'AccountPartners\AccountPartnersController@show');
@@ -688,10 +688,10 @@ Route::prefix('partner-program-zones')->group(function () {
         Route::get('/', 'PartnerProgramZones\PartnerProgramZonesController@index');
         Route::get('/actions', 'PartnerProgramZones\PartnerProgramZonesController@getActions');
 
-Route::get('{accounting_partner_program_zones}/tags ', 'PartnerProgramZones\PartnerProgramZonesController@tags');
-Route::post('{accounting_partner_program_zones}/tags ', 'PartnerProgramZones\PartnerProgramZonesController@saveTags');
-Route::get('{accounting_partner_program_zones}/addresses ', 'PartnerProgramZones\PartnerProgramZonesController@addresses');
-Route::post('{accounting_partner_program_zones}/addresses ', 'PartnerProgramZones\PartnerProgramZonesController@saveAddresses');
+Route::get('{accounting_partner_program_zones}/tags', 'PartnerProgramZones\PartnerProgramZonesController@tags');
+Route::post('{accounting_partner_program_zones}/tags', 'PartnerProgramZones\PartnerProgramZonesController@saveTags');
+Route::get('{accounting_partner_program_zones}/addresses', 'PartnerProgramZones\PartnerProgramZonesController@addresses');
+Route::post('{accounting_partner_program_zones}/addresses', 'PartnerProgramZones\PartnerProgramZonesController@saveAddresses');
 
         Route::get('/{accounting_partner_program_zones}/{subObjects}', 'PartnerProgramZones\PartnerProgramZonesController@relatedObjects');
         Route::get('/{accounting_partner_program_zones}', 'PartnerProgramZones\PartnerProgramZonesController@show');
@@ -707,10 +707,10 @@ Route::prefix('partnership-zones')->group(function () {
         Route::get('/', 'PartnershipZones\PartnershipZonesController@index');
         Route::get('/actions', 'PartnershipZones\PartnershipZonesController@getActions');
 
-Route::get('{accounting_partnership_zones}/tags ', 'PartnershipZones\PartnershipZonesController@tags');
-Route::post('{accounting_partnership_zones}/tags ', 'PartnershipZones\PartnershipZonesController@saveTags');
-Route::get('{accounting_partnership_zones}/addresses ', 'PartnershipZones\PartnershipZonesController@addresses');
-Route::post('{accounting_partnership_zones}/addresses ', 'PartnershipZones\PartnershipZonesController@saveAddresses');
+Route::get('{accounting_partnership_zones}/tags', 'PartnershipZones\PartnershipZonesController@tags');
+Route::post('{accounting_partnership_zones}/tags', 'PartnershipZones\PartnershipZonesController@saveTags');
+Route::get('{accounting_partnership_zones}/addresses', 'PartnershipZones\PartnershipZonesController@addresses');
+Route::post('{accounting_partnership_zones}/addresses', 'PartnershipZones\PartnershipZonesController@saveAddresses');
 
         Route::get('/{accounting_partnership_zones}/{subObjects}', 'PartnershipZones\PartnershipZonesController@relatedObjects');
         Route::get('/{accounting_partnership_zones}', 'PartnershipZones\PartnershipZonesController@show');
@@ -726,10 +726,10 @@ Route::prefix('invoice-commissions')->group(function () {
         Route::get('/', 'InvoiceCommissions\InvoiceCommissionsController@index');
         Route::get('/actions', 'InvoiceCommissions\InvoiceCommissionsController@getActions');
 
-Route::get('{accounting_invoice_commissions}/tags ', 'InvoiceCommissions\InvoiceCommissionsController@tags');
-Route::post('{accounting_invoice_commissions}/tags ', 'InvoiceCommissions\InvoiceCommissionsController@saveTags');
-Route::get('{accounting_invoice_commissions}/addresses ', 'InvoiceCommissions\InvoiceCommissionsController@addresses');
-Route::post('{accounting_invoice_commissions}/addresses ', 'InvoiceCommissions\InvoiceCommissionsController@saveAddresses');
+Route::get('{accounting_invoice_commissions}/tags', 'InvoiceCommissions\InvoiceCommissionsController@tags');
+Route::post('{accounting_invoice_commissions}/tags', 'InvoiceCommissions\InvoiceCommissionsController@saveTags');
+Route::get('{accounting_invoice_commissions}/addresses', 'InvoiceCommissions\InvoiceCommissionsController@addresses');
+Route::post('{accounting_invoice_commissions}/addresses', 'InvoiceCommissions\InvoiceCommissionsController@saveAddresses');
 
         Route::get('/{accounting_invoice_commissions}/{subObjects}', 'InvoiceCommissions\InvoiceCommissionsController@relatedObjects');
         Route::get('/{accounting_invoice_commissions}', 'InvoiceCommissions\InvoiceCommissionsController@show');
